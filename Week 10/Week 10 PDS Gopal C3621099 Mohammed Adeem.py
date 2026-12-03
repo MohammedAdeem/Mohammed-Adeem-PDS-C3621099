@@ -10,7 +10,7 @@ import warnings
 warnings.filterwarnings('ignore')
 
 # Read the dataset
-data = pd.read_csv('Tutorial data diabetes.csv')
+data = pd.read_csv('../Tutorial data diabetes.csv')
 
 # Preview the dataset, show the first 5 rows
 print(data.head())
@@ -44,7 +44,6 @@ print("Model Accuracy on training set:", model.score(x_train, y_train))
 print("Model Accuracy on Test Set:", model.score(x_test_scaled, y_test))
 
 # Create a function for gradio
-#create a function for gradio
 def diabetes(Pregnancies, Glucose, Blood_Pressure, SkinThickness, Insulin,BMI,Diabetes_Pedigree, Age):
     x = np.array([Pregnancies,Glucose,Blood_Pressure,SkinThickness,Insulin,BMI,Diabetes_Pedigree,Age])
     prediction = model.predict(x.reshape(1, -1))
