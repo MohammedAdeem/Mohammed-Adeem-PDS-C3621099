@@ -1,4 +1,3 @@
-
 import numpy as np
 
 #Task 1
@@ -132,7 +131,57 @@ print(np.vstack((a, a)))
 print(np.hstack((a, a)))
 print(np.hsplit(a, 2))
 
+# Mini case study with some sensor data
+sensor = np.array([
+    [21.5, 22.1, 21.9],
+    [20.9, 21.3, 21.0],
+    [22.4, 22.8, 23.0]
+])
 
+# Calculate the mean temperature per sensor
+scores = np.array([[21.5, 20.9, 22.4], [22.1, 21.3, 22.8], [21.9, 21.0, 23.0]])
+print(scores.mean(axis=0))
 
+# Identify the maximum temperature
+print(sensor.max())
 
+# Normalise the temperature readings
+scores = np.array([[21.5, 20.9, 22.4], [22.1, 21.3, 22.8], [21.9, 21.0, 23.0]])
+normalised = (scores - scores.min()) / (scores.max() - scores.min())
 
+# Identify temperature readings over the mean
+average = sensor.mean()
+print(sensor[sensor > average])
+
+# Challenge exercise: Random numerical data
+data = np.random.randint(0, 100, size=(10, 5))
+print(data)
+
+# Calculate the mean of each column
+column_means = data.mean(axis=0)
+print(column_means)
+
+# Zero-center the dataset by subtracting column means
+centred = data - column_means
+print(centred)
+
+# alculate standard deviation
+spread = data.std(axis=0)
+
+# Extract values above one standard deviation
+selected = centred[centred > spread]
+print(selected)
+
+# Column means: The average value of each column was calculated.
+# Zero-centering: Subtracting the column means makes each column have an average of approximately zero.
+# Standard deviation: Boolean masking identifies values that are more than one standard deviation above# their respective column means.
+
+# Reflection questions
+# Why is NumPy essential before Pandas?
+# NumPy provides the foundations for efficient numerical calculations and array manipulation
+
+# Which operation replaced a loop?
+# Boolean masking and vectorised operations replaced loops by performing calculations and filtering across entire arrays.
+
+# How does NumPy help machine learning?
+# NumPy allows machine learning algorithms to efficiently process numerical datasets, perform matrix calculations and transform data.
