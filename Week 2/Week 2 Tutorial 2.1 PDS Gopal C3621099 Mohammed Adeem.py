@@ -165,7 +165,7 @@ print(column_means)
 centred = data - column_means
 print(centred)
 
-# alculate standard deviation
+# Calculate standard deviation
 spread = data.std(axis=0)
 
 # Extract values above one standard deviation
