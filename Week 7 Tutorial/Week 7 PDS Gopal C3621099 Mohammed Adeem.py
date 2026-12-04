@@ -24,7 +24,7 @@ product_pf = pd.DataFrame(data=products[1:,1:],index=products[1:,0 ],
 
 # Part 2 - Importing and cleaning CSV data
 import pandas as pd
-df = pd.read_csv('data/dirtydata.csv')
+df = pd.read_csv('Dirty data')
 # print(df.head(10))
 
 #Print information about the data:
@@ -34,13 +34,13 @@ df = pd.read_csv('data/dirtydata.csv')
 
 # Remove rows
 import pandas as pd
-df = pd.read_csv('data/dirtydata.csv')
+df = pd.read_csv('Dirty data')
 new_df = df.dropna()
 # print(new_df.to_string())
 
 # Replace empty values
 import pandas as pd
-df = pd.read_csv('data/dirtydata.csv')
+df = pd.read_csv("Dirty data")
 new_df = df.copy()
 new_df["Calories"] = new_df["Calories"].fillna(130)
 
@@ -49,9 +49,9 @@ print(new_df)
 
 # Replace only for specified columns
 import pandas as pd
-df = pd.read_csv("data/dirtydata.csv")
+df = pd.read_csv("Dirty data")
 # print.df = ("Calories")
-new_df = df['Calories'].fillna(130)
+new_df = df["Calories"].fillna(130)
 
 # numeric_cols = df.select_dtypes(include="number").columns
 # new_df = df.copy()
@@ -62,12 +62,22 @@ new_df = df['Calories'].fillna(130)
 # Calculating the mean and replacing any empty values
 import pandas as pd
 
-df = pd.read_csv("data/dirtydata.csv")
+df = pd.read_csv("Dirty data")
 print("Before cleaning:")
 print(df["Calories"].isna().sum())
 df["Calories"] = df["Calories"].fillna(130)
 print("After cleaning:")
 print(df["Calories"].isna().sum())
 print(df)
+
+# Calculate the median and replace the missing calories with it
+x = df["Calories"].median()
+
+df["Calories"] = df["Calories"].fillna(x)
+
+print(x)
+print(df.to_string())
+
+print(df["Calories"].isna().sum())
 
 
