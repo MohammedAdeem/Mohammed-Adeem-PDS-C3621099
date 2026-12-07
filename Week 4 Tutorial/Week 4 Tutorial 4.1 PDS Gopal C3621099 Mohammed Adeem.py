@@ -134,7 +134,7 @@ color='skyblue', label='Generated Data'):
     plt.legend()
     plt.grid(True)
 
-# --- Task Part 1: Generate and Visualize Multiple Normal Distributions ---
+# Generate and Visualize Multiple Normal Distributions
 plt.figure(figsize=(15, 5))
 plt.subplot(1, 3, 1)
 plot_normal_distribution(mu=0, sigma=1, color='lightgreen',
