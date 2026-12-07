@@ -149,11 +149,59 @@ plt.tight_layout()
 plt.show()
 
 # Describe in your own words how changing μ affects the position of the distribution on
-# the x-axis.
+# the x-axis?
 # The distribution becomes skewed
 
 
 # Find at least two real-world examples of data that you would expect to follow a normal distribution and briefly
-# explain why.
-#
+# explain why?
+# Adult human height because human height depends on different genes, each gene contributes to the overall height, when
+# these small contributions are added together, it forms a normal distribution (Slavskii et al., 2021)
+# A second example is blood pressure, and it is also because many small factors contribute to BP, which is why it will
+# be an example of normal distribution (Seidel and Scholl, 2017).
 
+# Dataset with slight positive
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+np.random.seed(42)
+Weight_cut = np.random.normal(10, 2, 50)
+Weight_cut = np.append(Weight_cut, [14, 15])
+print("Mean:", np.mean(Weight_cut))
+print("Standard deviation:", np.std(Weight_cut))
+print("Skewness:", pd.Series(Weight_cut).skew())
+plt.figure()
+plt.hist(Weight_cut, bins=15, edgecolor="black")
+plt.xlabel("Weight")
+plt.ylabel("Frequency")
+plt.title("Slightly Positively Skewed Distribution")
+plt.savefig("histogram.png")
+plt.show()
+
+# Correlation comparison
+import matplotlib.pyplot as plt
+import seaborn as sns
+import os
+from sklearn.datasets import load_iris
+
+# Load the Iris dataset locally
+iris = load_iris(as_frame=True)
+df = iris.data
+# Create and save the pairplot
+graph = sns.pairplot(df, kind="scatter")
+graph.savefig("iris_pairplot.png")
+# Calculate and display the correlation matrix
+correlation_matrix = df.corr(numeric_only=True)
+print(correlation_matrix)
+# Create and save the heatmap
+plt.figure(figsize=(8, 6))
+sns.heatmap(correlation_matrix, annot=True,
+            cmap="coolwarm", fmt=".2f")
+plt.title("Overall Feature Correlation in Iris Dataset")
+plt.savefig("iris_heatmap.png")
+# Display the location of the saved images
+print("Images saved in:", os.getcwd())
+plt.show()
+
+# Which two features have the strongest positive correlation overall? Which have the weakest?
+# Petal length and petal width have the strongest correlation, sepal length and width have the weakest.
