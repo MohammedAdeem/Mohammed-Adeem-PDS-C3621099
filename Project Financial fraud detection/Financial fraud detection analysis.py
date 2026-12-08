@@ -17,10 +17,11 @@ print(df.info())
 print(df.describe())
 
 # Commands for lecture 2
-import numpy as np
+# Create an array, assistance taken from chatgpt to correct the command
+arr = np.array(df['oldbalanceOrg'])
+print(arr)
+print(type(arr))
 
-# Create an array
-df = pd.read_csv("Fraud detection data.csv")
-np.array ('isFraud')
-print ()
+arr = np.array(df['oldbalanceOrg'])
+
 
