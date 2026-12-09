@@ -1,4 +1,3 @@
-# Commands from lecture 1
 import pandas as pd
 import numpy as np
 
@@ -16,12 +15,30 @@ print(df.info())
 # Dataset summarized
 print(df.describe())
 
-# Commands for lecture 2
-# Create an array, assistance taken from chatgpt to correct the command
+
+# Using arrays to describe elements of the oldbalanceOrg column
 arr = np.array(df['oldbalanceOrg'])
 print(arr)
 print(type(arr))
+print(arr.dtype)
+print(arr.shape)
+print(arr.ndim)
 
-arr = np.array(df['oldbalanceOrg'])
+# Using arrays to describe elements of the isFraud column
+arr = np.array(df['isFraud'])
+print(arr)
+print(type(arr))
+print(arr.dtype)
+print(arr.shape)
+print(arr.ndim)
+
+df = pd.DataFrame('Fraud detection data.csv',) columns =['amount', 'Amount Category'])
+columns =['amount', 'Amount Category'])
+
+
+
+
+
+
 
 
