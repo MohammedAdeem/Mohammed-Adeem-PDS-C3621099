@@ -65,13 +65,19 @@ print (Calculate_amount)
 df['amount_spent'] = df['oldbalanceOrg'] - df['newbalanceOrig']
 
 # Delete column Amount category from the dataset
-del df['Amount Category']
+# del df['Amount Category']
 
 # Displaying rows 110-115 in the dataset
 print(df[110:115])
 
+# Command shows how many fraudulent and non-fraudulent transactions occurred in the dataset
+print(df['isFraud'].value_counts())
+
+# Group by used to seperate transactions into groups, isFraud mean calculated number of fraudulent calculations in each group
+print(df.groupby('Amount Category')['isFraud'].mean())
 
 
+print(df.sort_values(by=''))
 
 
 
