@@ -114,6 +114,7 @@ print(df.isnull().sum())
 # Unusual bank balances for the individual receiving the money may provide useful evidence for a fraud detection case, therefor outliers shouldn't be removed
 import matplotlib.pyplot as plt
 identifying_outliers = df.boxplot(column='oldbalanceDest')
+plt.savefig('recipient_balance_boxplot.png')
 plt.show()
 
 clean_duplicated_data = df.drop_duplicates()
@@ -135,9 +136,94 @@ plt.show()
 
 import seaborn as sns
 transaction_correlation = df[['oldbalanceOrg', 'newbalanceOrig', 'oldbalanceDest', 'newbalanceDest']].corr()
-sns.heatmap(transaction_correlation, annot=False)
+sns.heatmap(transaction_correlation, annot=True)
 plt.title('Correlation in Transactions')
+plt.savefig('Correlation in Transactions.png')
 plt.show()
+plt.tight_layout()
+
+df.to_csv('Financial fraud detection data cleaned', index=True)
+cleaned_data = pd.read_csv('Financial fraud detection data cleaned')
+print(cleaned_data.shape)
+
+# Means of 4 columns involved in transactions, function reduces repeated mean calculations
+def calculate_average(column):
+    return column.mean()
+print(calculate_average(df['oldbalanceOrg']))
+print(calculate_average(df['newbalanceOrig']))
+print(calculate_average(df['oldbalanceDest']))
+print(calculate_average(df['newbalanceDest']))
+
+
+raw_df = pd.read_csv('Fraud detection data.csv')
+Y= raw_df['isFraud']
+X = raw_df[['oldbalanceOrg', 'oldbalanceDest', 'amount']]
+print(X.head())
+print(Y.head())
+
+from sklearn.model_selection import train_test_split
+X_train, X_test, Y_train, Y_test = train_test_split(X, Y, test_size = 0.2, random_state = 42, stratify=Y)
+
+# Needed here
+from sklearn.impute import SimpleImputer
+imputer = SimpleImputer(strategy='median')
+X_train = imputer.fit_transform(X_train)
+X_test = imputer.transform(X_test)
+
+from sklearn.preprocessing import StandardScaler
+scaler = StandardScaler()
+X_train = scaler.fit_transform(X_train)
+X_test = scaler.transform(X_test)
+
+from sklearn.linear_model import LogisticRegression
+transaction = LogisticRegression(max_iter=500, class_weight='balanced')
+transaction.fit(X_train, Y_train)
+
+transaction_prediction = transaction.predict(X_test)
+print(transaction_prediction[:15])
+
+from sklearn.metrics import accuracy_score
+transaction_accuracy = accuracy_score(Y_test, transaction_prediction)
+print(transaction_accuracy)
+
+from sklearn.metrics import confusion_matrix
+transaction_matrix = confusion_matrix(Y_test, transaction_prediction)
+print(transaction_matrix)
+
+from sklearn.metrics import classification_report
+transaction_report = classification_report(Y_test, transaction_prediction)
+print(transaction_report)
+
+transaction_prediction = transaction.predict_proba(X_test)
+print(transaction_prediction[:10])
+
+import pickle
+with open('transaction.pkl', 'wb') as file:
+    pickle.dump((transaction, imputer, scaler), file)
+
+with open('transaction.pkl', 'rb') as file:
+    loaded_model, loaded_imputer, loaded_scaler = pickle.load(file)
+
+# Comparison between the orignal and loaded model shows the loaded model can provide identical predictions
+transaction_probability = loaded_model.predict_proba(X_test)
+transaction_prediction = loaded_model.predict(X_test)
+loaded_predictions = loaded_model.predict(X_test)
+print(np.array_equal(transaction_prediction, loaded_predictions))
+
+def predict_df(oldbalanceOrg, oldbalanceDest, amount):
+    data = pd.DataFrame(
+        [[oldbalanceOrg, oldbalanceDest, amount]],
+        columns=['oldbalanceOrg', 'oldbalanceDest', 'amount'])
+    data = loaded_imputer.transform(data)
+    data = loaded_scaler.transform(data)
+    prediction = loaded_model.predict(data)
+    return ('fraud' if prediction [0] == 1 else 'not fraud')
+print(predict_df(4731371.88, 283354.23, 421916.79))
+
+
+
+
+
 
 
 
