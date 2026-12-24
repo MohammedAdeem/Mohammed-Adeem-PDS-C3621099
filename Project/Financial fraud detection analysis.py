@@ -1,73 +1,54 @@
 import pandas as pd
 import numpy as np
 
-# Display the first 5 rows of the dataset
 df = pd.read_csv("Fraud detection data.csv")
-print (df.head(5))
-
-# Display the last 5 rows of the dataset
+print(df.head(5))
 print(df.tail())
-
-# Shape of the dataset
-df = pd.read_csv("Fraud detection data.csv")
-print(df.info())
-
-# Dataset summarized
+(df.info())
 print(df.describe())
 
+orignal_sender_balance = np.array(df['oldbalanceOrg'])
+print(orignal_sender_balance)
+print(type(orignal_sender_balance))
+print(orignal_sender_balance.dtype)
+print(orignal_sender_balance.shape)
+print(orignal_sender_balance.ndim)
 
-# Using arrays to describe elements of the oldbalanceOrg column
-arr = np.array(df['oldbalanceOrg'])
-print(arr)
-print(type(arr))
-print(arr.dtype)
-print(arr.shape)
-print(arr.ndim)
+fraud_column  = np.array(df['isFraud'])
+print(fraud_column)
+print(type(fraud_column))
+print(fraud_column.dtype)
+print(fraud_column.shape)
+print(fraud_column.ndim)
 
-# Using arrays to describe elements of the isFraud column
-arr = np.array(df['isFraud'])
-print(arr)
-print(type(arr))
-print(arr.dtype)
-print(arr.shape)
-print(arr.ndim)
+recipient_balance_two_dim_array = np.array(df[['oldbalanceDest', 'newbalanceDest']])
+print(recipient_balance_two_dim_array)
+print(recipient_balance_two_dim_array.dtype)
+print(recipient_balance_two_dim_array.shape)
+print(recipient_balance_two_dim_array.ndim)
 
-# Two dimensional numpy array used to display values for columns oldbalanceDest and newbalanceDest
-arr = np.array(df[['oldbalanceDest', 'newbalanceDest']])
-print(arr)
-# Commands to display data type, shape and dimension
-print(arr.dtype)
-print(arr.shape)
-print(arr.ndim)
-
-# Command used to display amount, isFraud and step
-arr = np.array(df[['amount', 'isFraud', 'step']])
-print(arr)
+transaction_attributes = np.array(df[['amount', 'isFraud', 'step']])
+print(transaction_attributes)
 
 # Standard deviation used to understand the spread of step and is Fraud
-# Mean used to understand average transaction time and average fraud
+# Understanding spread is useful for comparison
+# Mean used to understand average fraud and average recorded time step
 # Axis=0 used to calculate down step and isFraud columns separately
-step= np.array(df[['step', 'isFraud']])
-print(np.mean(step, axis=0))
-print (np.std(step, axis=0))
+transaction_time_and_fraud= np.array(df[['step', 'isFraud']])
+print(np.mean(transaction_time_and_fraud, axis=0))
+print(np.std(transaction_time_and_fraud, axis=0))
 
-# Displays amount column, shows missing value in the second category
 Calculate_amount = pd.DataFrame(df, columns =['amount'])
-print (Calculate_amount)
+print(calculate_amount)
 
-# Amount spent column added to the dataset
+# Sender balance change column added to the dataset
 df['sender_balance_change'] = df['oldbalanceOrg'] - df['newbalanceOrig']
 
-# Delete column Amount category from the dataset
-# del df['Amount Category']
-
-# Displaying rows 110-115 in the dataset
 print(df[110:115])
 
-# Command shows how many fraudulent and non-fraudulent transactions occurred in the dataset
 print(df['isFraud'].value_counts())
 
-# Group by used to separate transactions into groups, isFraud mean calculated number of fraudulent calculations in each group
+# Group by used to separate transactions into groups, isFraud mean calculated number of fraudulent calculations in each amount category
 print(df.groupby('Amount Category')['isFraud'].mean())
 print(df.groupby('Amount Category')['amount'].mean())
 
@@ -80,8 +61,8 @@ print(fraud_transactions)
 median_balances_dest = df[['oldbalanceDest', 'newbalanceDest']].median()
 print(median_balances_dest)
 
-fraud_transactions = df[['isFraud']].mode()
-print(fraud_transactions)
+fraud_mode = df[['isFraud']].mode()
+print(fraud_mode)
 
 amount_variance = df['amount'].var()
 print(amount_variance)
@@ -219,6 +200,21 @@ def predict_df(oldbalanceOrg, oldbalanceDest, amount):
     prediction = loaded_model.predict(data)
     return ('fraud' if prediction [0] == 1 else 'not fraud')
 print(predict_df(4731371.88, 283354.23, 421916.79))
+
+import gradio as gr
+
+interface = gr.Interface(
+    fn=predict_df,
+    inputs=[
+        gr.Number(label='oldbalanceOrg'),
+        gr.Number(label='oldbalanceDest'),
+        gr.Number(label='amount')
+    ],
+    outputs="text",
+    title="Financial fraud detection analysis"
+)
+interface.launch()
+
 
 
 
